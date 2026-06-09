@@ -3083,25 +3083,25 @@ Discarded input sections
                 0x0000000000000000       0x92 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
  .text._ZN16Adafruit_SSD13063dimEb
                 0x0000000000000000       0xb7 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1148.28
+ .irom.text.Adafruit_SSD1306.cpp.1159.28
                 0x0000000000000000        0x2 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1142.27
+ .irom.text.Adafruit_SSD1306.cpp.1153.27
                 0x0000000000000000        0x2 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1138.26
+ .irom.text.Adafruit_SSD1306.cpp.1149.26
                 0x0000000000000000        0x2 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1122.25
+ .irom.text.Adafruit_SSD1306.cpp.1133.25
                 0x0000000000000000        0x2 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1116.24
+ .irom.text.Adafruit_SSD1306.cpp.1127.24
                 0x0000000000000000        0x2 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1112.23
+ .irom.text.Adafruit_SSD1306.cpp.1123.23
                 0x0000000000000000        0x2 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1095.22
+ .irom.text.Adafruit_SSD1306.cpp.1106.22
                 0x0000000000000000        0x3 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1089.21
+ .irom.text.Adafruit_SSD1306.cpp.1100.21
                 0x0000000000000000        0x2 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1072.20
+ .irom.text.Adafruit_SSD1306.cpp.1083.20
                 0x0000000000000000        0x3 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1066.19
+ .irom.text.Adafruit_SSD1306.cpp.1077.19
                 0x0000000000000000        0x2 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
  .rodata.BUILTIN_LED
                 0x0000000000000000        0x4 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
@@ -29344,19 +29344,19 @@ END GROUP
                 0x000000004026920d                _ZZNK11ArduinoJson8V743PB2220DeserializationError5f_strEvE2s0
  .irom.text.glcdfont.c.22.10
                 0x0000000040269210      0x500 /home/runner/work/aether/aether/build/libraries/Adafruit_GFX_Library/Adafruit_GFX.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.1001.18
+ .irom.text.Adafruit_SSD1306.cpp.1012.18
                 0x0000000040269710        0x4 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.930.17
+ .irom.text.Adafruit_SSD1306.cpp.941.17
                 0x0000000040269714        0x8 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.879.16
+ .irom.text.Adafruit_SSD1306.cpp.890.16
                 0x000000004026971c        0x8 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.616.15
+ .irom.text.Adafruit_SSD1306.cpp.627.15
                 0x0000000040269724        0x6 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.584.14
+ .irom.text.Adafruit_SSD1306.cpp.595.14
                 0x000000004026972a        0x4 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.576.13
+ .irom.text.Adafruit_SSD1306.cpp.587.13
                 0x000000004026972e        0x4 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
- .irom.text.Adafruit_SSD1306.cpp.569.12
+ .irom.text.Adafruit_SSD1306.cpp.580.12
                 0x0000000040269732        0x4 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o
  .irom.text.splash.h.85.11
                 0x0000000040269736      0x1e0 /home/runner/work/aether/aether/build/libraries/Adafruit_SSD1306/Adafruit_SSD1306.cpp.o

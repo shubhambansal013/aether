@@ -118,13 +118,13 @@ void SystemController::handlePassiveMode(unsigned long now, unsigned long elapse
             _pmSensor.sleep();
             _sensorAwake = false;
             _stateTimer = now;
-            _isDataFresh = false;
         }
     } else {
         if (elapsed >= PM_SLEEP_DURATION) {
             _pmSensor.wakeup();
             _sensorAwake = true;
             _stateTimer = now;
+            _isDataFresh = false;
         }
     }
 }
