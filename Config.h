@@ -11,6 +11,8 @@ static const int OLED_SCL_PIN      = 5;  // D1 (GPIO 5)
 static const int DHT_PIN           = 2;  // D4 (GPIO 2)
 static const int WS2812_PIN        = 15; // D8 (GPIO 15)
 static const int BUTTON_PIN        = 13; // D7 (GPIO 13)
+static const int LED_ONBOARD_D0    = 16; // D0 (GPIO 16)
+static const int LED_ONBOARD_D4    = 2;  // D4 (GPIO 2)
 
 // --- Default Settings ---
 static const int DEFAULT_MODE_SETTING = 1;

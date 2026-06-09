@@ -8,6 +8,7 @@ class OLEDDisplay {
 public:
     OLEDDisplay(int sda, int scl);
     void setup();
+    void showSplashScreen();
     void update(const SystemData& d);
     void clear();
     void printMessage(String l1, String l2);
