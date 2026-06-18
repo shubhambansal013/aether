@@ -9,6 +9,12 @@ SystemController::SystemController(PMSensor& pm, DHTSensor& dht, OLEDDisplay& ol
       _wifi(wifi), _blynk(blynk), _button(button) {}
 
 void SystemController::setup() {
+    // Keep onboard LEDs disabled (Active Low)
+    pinMode(LED_ONBOARD_D4, OUTPUT);
+    digitalWrite(LED_ONBOARD_D4, HIGH);
+    pinMode(LED_ONBOARD_D0, OUTPUT);
+    digitalWrite(LED_ONBOARD_D0, HIGH);
+
     _button.setup();
     _oled.setup();
     _led.setup();
@@ -16,6 +22,7 @@ void SystemController::setup() {
     loadSettings();
 
     if (!_isMuted) {
+        _oled.showSplashScreen();
         _led.startupSequence();
     }
 

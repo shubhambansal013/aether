@@ -13,6 +13,7 @@ class OLEDDisplay {
 public:
     OLEDDisplay(int sdaPin, int sclPin);
     void setup();
+    void showSplashScreen();
     void update(const SystemData& data);
     void setBrightness(uint8_t val);
     void clear();

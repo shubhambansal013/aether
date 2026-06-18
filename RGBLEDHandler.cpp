@@ -28,9 +28,15 @@ void RGBLEDHandler::setColor(uint32_t hex) {
 }
 
 void RGBLEDHandler::startupSequence() {
-    setLEDColor(0xFF0000); delay(500); // Red
-    setLEDColor(0x00FF00); delay(500); // Green
-    setLEDColor(0x0000FF); delay(500); // Blue
+    uint32_t colors[] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF};
+    for (int i = 0; i < 6; i++) {
+        setLEDColor(colors[i]);
+        delay(200);
+    }
+
+    // Quick white flash to signal ready
+    setLEDColor(0xFFFFFF);
+    delay(300);
     turnOff();
 }
 

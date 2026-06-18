@@ -19,6 +19,27 @@ void OLEDDisplay::setup() {
     clear();
 }
 
+void OLEDDisplay::showSplashScreen() {
+    display.clearDisplay();
+    display.setTextColor(SSD1306_WHITE);
+
+    // Draw "AETHER" centered
+    display.setTextSize(2);
+    int16_t x1, y1; uint16_t w, h;
+    display.getTextBounds("AETHER", 0, 0, &x1, &y1, &w, &h);
+    display.setCursor((SCREEN_WIDTH - w) / 2, 20);
+    display.print("AETHER");
+
+    // Draw Version
+    display.setTextSize(1);
+    String ver = "v" + String(FIRMWARE_VERSION);
+    display.getTextBounds(ver, 0, 0, &x1, &y1, &w, &h);
+    display.setCursor((SCREEN_WIDTH - w) / 2, 45);
+    display.print(ver);
+
+    display.display();
+}
+
 void OLEDDisplay::update(const SystemData& data) {
     display.clearDisplay();
     display.setTextColor(SSD1306_WHITE);
