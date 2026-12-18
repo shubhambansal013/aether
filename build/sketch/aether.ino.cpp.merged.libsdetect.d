@@ -52,6 +52,7 @@ aether.ino.cpp.o: \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/../generic/common.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/EEPROM/EEPROM.h \
  /home/runner/work/aether/aether/build/sketch/Config.h \
+ /home/runner/work/aether/aether/build/sketch/ResetHandler.h \
  /home/runner/work/aether/aether/build/sketch/SystemController.h \
  /home/runner/work/aether/aether/build/sketch/SystemData.h \
  /home/runner/work/aether/aether/build/sketch/PMSensor.h \
@@ -61,8 +62,8 @@ aether.ino.cpp.o: \
  /home/runner/work/aether/aether/build/sketch/DHTSensor.h \
  /home/runner/Arduino/libraries/DHT_sensor_library/DHT.h \
  /home/runner/work/aether/aether/build/sketch/OLEDDisplay.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_GFX.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/gfxfont.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_GFX.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/gfxfont.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_I2CDevice.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/Wire/Wire.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_SPIDevice.h \

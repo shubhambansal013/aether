@@ -51,7 +51,7 @@ ResetHandler.o: \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/debug.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/pins_arduino.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/../generic/common.h \
- /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/EEPROM/EEPROM.h \
+ /home/runner/work/aether/aether/build/sketch/Config.h \
  /home/runner/work/aether/aether/build/sketch/WiFiHandler.h \
  /home/runner/Arduino/libraries/WiFiManager/WiFiManager.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/tools/sdk/include/user_interface.h \

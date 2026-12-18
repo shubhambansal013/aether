@@ -41,8 +41,19 @@ void SystemController::update() {
 }
 
 void SystemController::processInputs() {
-    if (_button.isPressed()) cycleSystemMode();
-    if (_button.isLongPressed()) toggleStealthMode();
+    const bool pressed = _button.isPressed();
+    const bool longPressed = _button.isLongPressed();
+
+    // Long press must always work so the device can leave stealth mode.
+    if (longPressed) {
+        toggleStealthMode();
+        return;
+    }
+
+    // While the display and LED are off, ignore mode-change inputs.
+    if (!_isMuted && pressed) {
+        cycleSystemMode();
+    }
 }
 
 void SystemController::updateSensors() {

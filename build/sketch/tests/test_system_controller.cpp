@@ -153,10 +153,49 @@ void test_blynk_transmission_active() {
     assert(blynk.sendCount == 2);
 }
 
+void test_stealth_mode_blocks_button_mode_cycling() {
+    std::cout << "Running test_stealth_mode_blocks_button_mode_cycling..." << std::endl;
+    PMSensor pm(0,0); DHTSensor dht(0); OLEDDisplay oled(0,0);
+    RGBLEDHandler led(0); WiFiHandler wifi; BlynkHandler blynk; ButtonHandler button(0);
+    SystemController sc(pm, dht, oled, led, wifi, blynk, button);
+
+    EEPROM.put(ADDR_MODE, (byte)MODE_ACTIVE);
+    EEPROM.put(ADDR_MUTED, (byte)0);
+    mock_millis = 200000;
+    sc.setup();
+
+    assert(sc.getData().currentMode == MODE_ACTIVE);
+    assert(sc.isMuted() == false);
+
+    button.mock_pressed = true;
+    sc.update();
+    button.mock_pressed = false;
+    assert(sc.getData().currentMode == MODE_PASSIVE);
+
+    sc.toggleStealthMode();
+    assert(sc.isMuted() == true);
+
+    SystemMode modeBeforeStealthPress = sc.getData().currentMode;
+    button.mock_pressed = true;
+    sc.update();
+    button.mock_pressed = false;
+    assert(sc.getData().currentMode == modeBeforeStealthPress);
+
+    // A long press still exits stealth mode and must not also cycle the mode.
+    button.mock_pressed = true;
+    button.mock_longPressed = true;
+    sc.update();
+    button.mock_pressed = false;
+    button.mock_longPressed = false;
+    assert(sc.isMuted() == false);
+    assert(sc.getData().currentMode == modeBeforeStealthPress);
+}
+
 int main() {
     test_initial_state();
     test_mode_cycling();
     test_stealth_mode_suppression();
+    test_stealth_mode_blocks_button_mode_cycling();
     test_passive_mode_cycle();
     test_blynk_transmission_active();
     std::cout << "All SystemController tests passed!" << std::endl;

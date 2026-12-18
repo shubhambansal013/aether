@@ -24,6 +24,7 @@ unsigned long millis();
 void delay(unsigned long ms);
 void pinMode(int pin, int mode);
 void digitalWrite(int pin, int val);
+int digitalRead(int pin);
 
 class SerialMock {
 public:
@@ -32,6 +33,7 @@ public:
     void print(String s) { std::cout << s; }
     void println(const char* s) { std::cout << s << std::endl; }
     void println(String s) { std::cout << s << std::endl; }
+    void println(unsigned char value) { std::cout << static_cast<int>(value) << std::endl; }
     void printf(const char* format, ...) {}
 };
 
@@ -43,5 +45,13 @@ public:
 };
 
 extern WiFiMock WiFi;
+
+class ESPClass {
+public:
+    int resetCount = 0;
+    void reset();
+};
+
+extern ESPClass ESP;
 
 #endif

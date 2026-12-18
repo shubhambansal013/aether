@@ -32,11 +32,15 @@ static const unsigned long BLYNK_ICON_KEEP_ALIVE    = 3000;
 static const unsigned long DEBOUNCE_DELAY          = 50;
 static const unsigned long BUTTON_LONG_PRESS_TIME  = 2000; 
 
+// --- Factory Reset ---
+static const unsigned long FACTORY_RESET_HOLD_MS   = 5000; // Hold button during boot
+static const int RESET_DELAY_MS                    = 500;
+
 // --- OTA Settings ---
 static const unsigned long OTA_CHECK_INTERVAL = 600000; // 10 mins
 static const char* OTA_MANIFEST_URL = "https://shubhambansal013.github.io/aether/version.json";
 
 // --- Meta ---
-static const char* FIRMWARE_VERSION = "c0d3b47"; // overwritten by CI via sed before compile — do not change manually
+static const char* FIRMWARE_VERSION = "055b835"; // overwritten by CI via sed before compile — do not change manually
 
 #endif

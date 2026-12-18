@@ -12,6 +12,7 @@ public:
     void resetSettings();
 
     String mock_status = "Connected";
+    int resetSettingsCount = 0;
 };
 
 #endif

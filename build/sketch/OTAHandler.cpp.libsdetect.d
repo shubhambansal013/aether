@@ -51,8 +51,8 @@ OTAHandler.o: /home/runner/work/aether/aether/build/sketch/OTAHandler.cpp \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/pins_arduino.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/../generic/common.h \
  /home/runner/work/aether/aether/build/sketch/OLEDDisplay.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_GFX.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/gfxfont.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_GFX.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/gfxfont.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_I2CDevice.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/Wire/Wire.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_SPIDevice.h \

@@ -9,7 +9,7 @@
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/tools/sdk/include/osapi.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/user_config.h \
  /home/runner/Arduino/libraries/Adafruit_SSD1306/Adafruit_SSD1306.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_GFX.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_GFX.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/Arduino.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/umm_malloc/umm_malloc_cfgport.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/stdlib_noniso.h \
@@ -52,7 +52,7 @@
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/debug.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/pins_arduino.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/../generic/common.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/gfxfont.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/gfxfont.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_I2CDevice.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/Wire/Wire.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_SPIDevice.h \

@@ -5,36 +5,29 @@
 #define RESET_HANDLER_H
 
 #include <Arduino.h>
-#include <EEPROM.h>
 
-// Forward declaration to avoid circular dependency, if needed later.
+// Forward declaration to avoid circular dependency.
 class WiFiHandler;
 
 class ResetHandler {
 public:
     /**
-     * @brief Constructor. Initializes EEPROM size.
-     * @param wifiHandler Reference to the WiFiHandler object for resetting credentials.
+     * @brief Construct a factory reset handler.
+     * @param wifiHandler Reference to the WiFiHandler used to clear credentials.
      */
-    ResetHandler(WiFiHandler& wifiHandler);
+    explicit ResetHandler(WiFiHandler& wifiHandler);
 
     /**
-     * @brief Reads EEPROM data, detects rapid power cycles, and triggers a full reset if the threshold is met.
+     * @brief Check for the hold-button-at-boot factory reset gesture.
+     *
+     * Blocks briefly during startup while the button is held. If the button is
+     * held for FACTORY_RESET_HOLD_MS, saved Wi-Fi credentials are cleared and
+     * the device restarts into the configuration portal.
      */
-    void checkPowerCycles();
+    void checkFactoryResetButton();
 
 private:
-    WiFiHandler& _wifiHandler; // Reference to the WiFiHandler object
-
-    // EEPROM addresses (must not conflict with other EEPROM usage)
-    const int BOOT_COUNT_ADDR = 0;
-    const int LAST_BOOT_TIME_ADDR = 1;
-    const int EEPROM_SIZE = 512;
-
-    // Reset Logic Constants
-    const int MAX_BOOT_CYCLES = 7;
-    const unsigned long MAX_TIME_MS = 5000;
-    const int RESET_DELAY_MS = 500;
+    WiFiHandler& _wifiHandler;
 };
 
 #endif

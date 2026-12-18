@@ -22,14 +22,28 @@ The project follows an object-oriented design:
 - **ACTIVE**: Continuous PM sensor readings.
 - **PASSIVE**: Wake/Sleep cycle for the PM sensor to prolong its lifespan.
 
+## Factory Reset
+Hold the button for five seconds while the device boots to clear saved Wi-Fi credentials and restart into the `airmon_AP` configuration portal. Releasing before five seconds boots normally.
+
 ## Stealth Mode
-Toggled via long-pressing the button. It turns off the OLED and RGB LED while keeping the background tasks (sensor reading and Blynk transmission) running.
+Toggled via long-pressing the button. It turns off the OLED and RGB LED while keeping the background tasks (sensor reading and Blynk transmission) running. Short presses are ignored while stealth mode is active so the operating mode cannot be changed while the display is off; long-press again to exit stealth mode.
 
 ## Testing
 Unit tests are located in the `tests/` directory. They use mock headers to allow compilation and execution on a host machine (non-ESP8266).
 To run tests:
 ```bash
-g++ -I./ -I./tests/ tests/test_system_controller.cpp SystemController.cpp -o tests/runner && ./tests/runner
+g++ -DUNIT_TEST -I./tests/ -I./ tests/test_system_controller.cpp SystemController.cpp OTAHandler.cpp \
+  tests/PMSensorMock.cpp tests/DHTSensorMock.cpp tests/OLEDDisplayMock.cpp \
+  tests/RGBLEDHandlerMock.cpp tests/WiFiHandlerMock.cpp tests/BlynkHandlerMock.cpp \
+  tests/ButtonHandlerMock.cpp tests/SoftwareSerial.cpp -o tests/sc_runner && ./tests/sc_runner
+
+g++ -I./tests/ -I./ tests/test_button.cpp -o tests/button_runner && ./tests/button_runner
+
+g++ -DUNIT_TEST -I./tests/ -I./ tests/test_reset_handler.cpp ResetHandler.cpp \
+  tests/WiFiHandlerMock.cpp -o tests/reset_runner && ./tests/reset_runner
+
+g++ -I./tests/ -I./ tests/test_pm_sensor.cpp PMSensor.cpp tests/SoftwareSerial.cpp \
+  -o tests/pm_runner && ./tests/pm_runner
 ```
 
 ## Guidelines

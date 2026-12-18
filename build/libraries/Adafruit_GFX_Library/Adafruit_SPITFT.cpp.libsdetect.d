@@ -1,9 +1,9 @@
 Adafruit_SPITFT.o: \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_SPITFT.cpp \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_SPITFT.cpp \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/CommonHFile.h \
  /home/runner/work/aether/aether/build/core/aether.ino.globals.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_SPITFT.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_GFX.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_SPITFT.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_GFX.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/Arduino.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/umm_malloc/umm_malloc_cfgport.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/stdlib_noniso.h \
@@ -52,8 +52,21 @@ Adafruit_SPITFT.o: \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/debug.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/pins_arduino.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/../generic/common.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/gfxfont.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/gfxfont.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_I2CDevice.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/Wire/Wire.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_SPIDevice.h \
- /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/SPI/SPI.h
+ /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/SPI/SPI.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/arch.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/avr/avr.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/generic/generic.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/samd/samd.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/stm32/stm32.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/teensy/teensy.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/wiced/wiced.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/arch_fill.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/esp8266/arch_fill.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/generic/arch_fill.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/rp2040/arch_fill.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/ch32/arch_dma.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/arch/esp32/arch_dma.h

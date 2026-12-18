@@ -1,9 +1,9 @@
 Adafruit_GrayOLED.o: \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_GrayOLED.cpp \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_GrayOLED.cpp \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/CommonHFile.h \
  /home/runner/work/aether/aether/build/core/aether.ino.globals.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_GrayOLED.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/Adafruit_GFX.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_GrayOLED.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/Adafruit_GFX.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/Arduino.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/umm_malloc/umm_malloc_cfgport.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/stdlib_noniso.h \
@@ -52,7 +52,7 @@ Adafruit_GrayOLED.o: \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/cores/esp8266/debug.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/pins_arduino.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/variants/nodemcu/../generic/common.h \
- /home/runner/Arduino/libraries/Adafruit_GFX_Library/gfxfont.h \
+ /home/runner/Arduino/libraries/Adafruit_GFX_Library/src/gfxfont.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_I2CDevice.h \
  /home/runner/.arduino15/packages/esp8266/hardware/esp8266/3.1.2/libraries/Wire/Wire.h \
  /home/runner/Arduino/libraries/Adafruit_BusIO/Adafruit_SPIDevice.h \
