@@ -1,7 +1,11 @@
 // ResetHandler.cpp
 
 #include "ResetHandler.h"
+#ifdef UNIT_TEST
+#include "WiFiHandlerMock.h"
+#else
 #include "WiFiHandler.h" // Include the WiFiHandler definition
+#endif
 
 ResetHandler::ResetHandler(WiFiHandler& wifiHandler) 
     : _wifiHandler(wifiHandler) {
@@ -52,6 +56,7 @@ void ResetHandler::checkPowerCycles() {
         delay(RESET_DELAY_MS);
         ESP.reset();
         delay(5000); // Safety delay (should not be reached)
+        return; // Do not re-save boot data if reset is mocked or delayed
     }
 
     // 4. Save current boot data for the next check

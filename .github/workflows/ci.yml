@@ -23,6 +23,10 @@ jobs:
         run: |
           g++ -I./tests/ -I./ tests/test_button.cpp -o tests/button_runner
           ./tests/button_runner
+      - name: Compile and run ResetHandler tests
+        run: |
+          g++ -DUNIT_TEST -I./tests/ -I./ tests/test_reset_handler.cpp ResetHandler.cpp tests/WiFiHandlerMock.cpp -o tests/reset_runner
+          ./tests/reset_runner
 
   arduino-build:
     runs-on: ubuntu-latest

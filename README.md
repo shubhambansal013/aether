@@ -87,6 +87,15 @@ Ensure you have these libraries installed in your Arduino IDE:
 
 On first boot or if previous credentials fail, the ESP8266 will create an Access Point (AP) named `airmon_AP` (password `password`). Connect to this AP from your phone or computer, and a captive portal will appear, allowing you to enter your Wi-Fi network credentials. These credentials will be saved for future boots.
 
+### Factory Reset
+
+Power-cycle the device seven times within five seconds between boots. On the seventh rapid boot, saved Wi-Fi credentials are cleared and the device restarts into the `airmon_AP` configuration portal.
+
+### Button Controls
+
+*   **Short press:** Toggle between ACTIVE and PASSIVE modes. Short presses are ignored in stealth mode.
+*   **Long press:** Toggle stealth mode on/off (OLED and RGB LED off; sensor readings and Blynk transmission continue).
+
 ### Over-The-Air (OTA) Updates
 
 This project supports two methods for OTA updates:
