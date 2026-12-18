@@ -40,6 +40,15 @@ public:
      */
     void setup(OLEDDisplay* oled, RGBLEDHandler* led);
 
+    /**
+     * @brief Returns true while an OTA update UI/flow is active.
+     */
+    bool isActive() const { return _active; }
+
+#ifdef UNIT_TEST
+    void setActiveForTest(bool active) { _active = active; }
+#endif
+
 private:
     /**
      * @brief Fetches the version manifest from GitHub and compares it with the current version.
@@ -53,9 +62,13 @@ private:
      */
     void performUpdate(const char* firmwareUrl);
 
+    void beginUpdateUI(const char* version, const char* builtAt, const char* notes);
+    void endUpdateUI();
+
     unsigned long _lastCheck = 0; ///< Timestamp of the last update check.
     OLEDDisplay* _oled = nullptr;
     RGBLEDHandler* _led = nullptr;
+    bool _active = false;
 };
 
 #endif

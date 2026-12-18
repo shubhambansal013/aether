@@ -159,3 +159,45 @@ void OLEDDisplay::printMessage(String l1, String l2) {
     display.println(l2); 
     display.display(); 
 }
+
+void OLEDDisplay::showUpdateScreen(String version, String builtAt, String notes) {
+    display.clearDisplay();
+    display.setTextColor(SSD1306_WHITE);
+    display.setTextSize(1);
+
+    auto printLine = [&](int line, const String& text) {
+        const int maxChars = 21; // 128px / 6px at text size 1
+        String out = text;
+        if ((int)out.length() > maxChars) {
+            out = out.substring(0, maxChars - 3) + "...";
+        }
+        display.setCursor(0, line * 8);
+        display.print(out);
+    };
+
+    printLine(0, "FW UPDATE AVAILABLE");
+    printLine(1, "Ver: " + (version.length() ? version : String("?")));
+    printLine(2, builtAt.length() ? builtAt : String("Date: N/A"));
+
+    String noteText = notes.length() ? ("New: " + notes) : String("New: see release");
+    noteText.replace('\n', ' ');
+    noteText.replace('\r', ' ');
+    const int maxChars = 21;
+    // Keep room for the ellipsis and the partial chunk on the last line.
+    const int dataChars = maxChars - 3;
+    String remaining = noteText;
+    int line = 3;
+    while (remaining.length() > 0 && line < 8) {
+        bool lastLine = (line == 7);
+        int take = remaining.length() > (lastLine ? dataChars : maxChars)
+            ? (lastLine ? dataChars : maxChars)
+            : remaining.length();
+        String chunk = remaining.substring(0, take);
+        remaining.remove(0, take);
+        if (remaining.length() > 0) chunk += "...";
+        printLine(line, chunk);
+        line++;
+    }
+
+    display.display();
+}

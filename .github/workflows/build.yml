@@ -47,7 +47,20 @@ jobs:
 
       - name: 📄 Generate version.json
         run: |
-          echo "{\"version\": \"${{ env.SHORT_SHA }}\", \"url\": \"https://shubhambansal013.github.io/aether/firmware.bin\"}" > version.json
+          BUILT_AT=$(date -u +"%Y-%m-%d %H:%M UTC")
+          NOTES=$(git log -1 --pretty=%s | tr '\n' ' ' | cut -c1-80)
+          export SHORT_SHA BUILT_AT NOTES
+          python3 - <<'PY'
+          import json, os
+          with open("version.json", "w") as f:
+              json.dump({
+                  "version": os.environ["SHORT_SHA"],
+                  "url": "https://shubhambansal013.github.io/aether/firmware.bin",
+                  "built_at": os.environ["BUILT_AT"],
+                  "notes": os.environ["NOTES"],
+              }, f, ensure_ascii=False)
+              f.write("\n")
+          PY
           echo "--- version.json contents ---"
           cat version.json
 
