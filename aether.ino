@@ -20,8 +20,9 @@ void setup() {
     Serial.begin(115200);
     EEPROM.begin(512);
 
-    // Check for the rapid power-cycle sequence before Wi-Fi starts.
-    resetHandler.checkPowerCycles();
+    // Hold the button during boot to clear Wi-Fi credentials.
+    button.setup();
+    resetHandler.checkFactoryResetButton();
 
     controller.setup();
     

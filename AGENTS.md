@@ -22,6 +22,9 @@ The project follows an object-oriented design:
 - **ACTIVE**: Continuous PM sensor readings.
 - **PASSIVE**: Wake/Sleep cycle for the PM sensor to prolong its lifespan.
 
+## Factory Reset
+Hold the button for five seconds while the device boots to clear saved Wi-Fi credentials and restart into the `airmon_AP` configuration portal. Releasing before five seconds boots normally.
+
 ## Stealth Mode
 Toggled via long-pressing the button. It turns off the OLED and RGB LED while keeping the background tasks (sensor reading and Blynk transmission) running. Short presses are ignored while stealth mode is active so the operating mode cannot be changed while the display is off; long-press again to exit stealth mode.
 

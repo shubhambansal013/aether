@@ -1,68 +1,40 @@
 // ResetHandler.cpp
 
 #include "ResetHandler.h"
+#include "Config.h"
+
 #ifdef UNIT_TEST
 #include "WiFiHandlerMock.h"
 #else
-#include "WiFiHandler.h" // Include the WiFiHandler definition
+#include "WiFiHandler.h"
 #endif
 
-ResetHandler::ResetHandler(WiFiHandler& wifiHandler) 
-    : _wifiHandler(wifiHandler) {
-    EEPROM.begin(EEPROM_SIZE);
-}
+ResetHandler::ResetHandler(WiFiHandler& wifiHandler)
+    : _wifiHandler(wifiHandler) {}
 
-void ResetHandler::checkPowerCycles() {
-    byte bootCount;
-    unsigned long lastBootTime;
-
-    // 1. Read stored values
-    EEPROM.get(BOOT_COUNT_ADDR, bootCount);
-    EEPROM.get(LAST_BOOT_TIME_ADDR, lastBootTime);
-    
-    // Safety check for corrupted EEPROM (or first boot)
-    if (bootCount > MAX_BOOT_CYCLES || bootCount == 255) { 
-        bootCount = 0; 
-    }
-    
-    unsigned long currentTime = millis();
-    bool rapidBoot = false;
-
-    // 2. Logic to determine if a rapid boot occurred
-    // Compare current boot time with the last one. If they are close, it's a rapid boot.
-    if (lastBootTime != 0 && (currentTime - lastBootTime) < MAX_TIME_MS) {
-        rapidBoot = true;
-        bootCount++;
-        Serial.print("Rapid boot detected! Count: ");
-        Serial.println(bootCount);
-    } else {
-        // Not a rapid boot, reset the count for a normal power cycle
-        bootCount = 1; 
+void ResetHandler::checkFactoryResetButton() {
+    if (digitalRead(BUTTON_PIN) != LOW) {
+        return;
     }
 
-    // 3. Check for reset trigger
-    if (bootCount >= MAX_BOOT_CYCLES) {
-        Serial.println("!!! POWER CYCLE RESET TRIGGERED !!!");
-        
-        // Use the method from the injected WiFiHandler object
-        _wifiHandler.resetSettings();
+    Serial.println(F(">> Holding button at boot; keep holding for factory reset..."));
+    const unsigned long startTime = millis();
 
-        // Clear the EEPROM boot tracking data
-        EEPROM.put(BOOT_COUNT_ADDR, (byte)0);
-        EEPROM.put(LAST_BOOT_TIME_ADDR, (unsigned long)0);
-        EEPROM.commit();
-        
-        Serial.println("Restarting into configuration mode...");
-        delay(RESET_DELAY_MS);
-        ESP.reset();
-        delay(5000); // Safety delay (should not be reached)
-        return; // Do not re-save boot data if reset is mocked or delayed
+    while (digitalRead(BUTTON_PIN) == LOW &&
+           (millis() - startTime) < FACTORY_RESET_HOLD_MS) {
+        delay(10);
     }
 
-    // 4. Save current boot data for the next check
-    EEPROM.put(BOOT_COUNT_ADDR, bootCount);
-    EEPROM.put(LAST_BOOT_TIME_ADDR, currentTime);
-    EEPROM.commit();
-    Serial.print("Current Boot Count: ");
-    Serial.println(bootCount);
+    if ((millis() - startTime) < FACTORY_RESET_HOLD_MS) {
+        Serial.println(F(">> Button released before factory reset threshold."));
+        return;
+    }
+
+    Serial.println(F("!!! FACTORY RESET: Clearing Wi-Fi credentials !!!"));
+    _wifiHandler.resetSettings();
+
+    delay(RESET_DELAY_MS);
+    ESP.reset();
+    delay(5000); // Safety delay (should not be reached)
+    return;      // Do not continue startup if reset is mocked or delayed
 }

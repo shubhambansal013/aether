@@ -89,7 +89,7 @@ On first boot or if previous credentials fail, the ESP8266 will create an Access
 
 ### Factory Reset
 
-Power-cycle the device seven times within five seconds between boots. On the seventh rapid boot, saved Wi-Fi credentials are cleared and the device restarts into the `airmon_AP` configuration portal.
+Hold the button for five seconds while the device boots. Saved Wi-Fi credentials are cleared and the device restarts into the `airmon_AP` configuration portal. Releasing the button before five seconds starts the device normally.
 
 ### Button Controls
 
