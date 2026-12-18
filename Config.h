@@ -32,6 +32,10 @@ static const unsigned long BLYNK_ICON_KEEP_ALIVE    = 3000;
 static const unsigned long DEBOUNCE_DELAY          = 50;
 static const unsigned long BUTTON_LONG_PRESS_TIME  = 2000; 
 
+// --- Factory Reset ---
+static const unsigned long FACTORY_RESET_HOLD_MS   = 5000; // Hold button during boot
+static const int RESET_DELAY_MS                    = 500;
+
 // --- OTA Settings ---
 static const unsigned long OTA_CHECK_INTERVAL = 600000; // 10 mins
 static const char* OTA_MANIFEST_URL = "https://shubhambansal013.github.io/aether/version.json";
