@@ -15,6 +15,8 @@ public:
 
     int updateCount = 0;
     int turnOffCount = 0;
+    int setColorCount = 0;
+    uint32_t lastColor = 0;
     float lastPM = 0;
 private:
     Adafruit_NeoPixel _strip;

@@ -18,6 +18,7 @@ public:
     void setBrightness(uint8_t val);
     void clear();
     void printMessage(String l1, String l2);
+    void showUpdateScreen(String version, String builtAt, String notes);
 
 private:
     Adafruit_SSD1306 display;

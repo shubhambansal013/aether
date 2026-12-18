@@ -153,6 +153,38 @@ void test_blynk_transmission_active() {
     assert(blynk.sendCount == 2);
 }
 
+void test_ota_active_overrides_stealth_outputs() {
+    std::cout << "Running test_ota_active_overrides_stealth_outputs..." << std::endl;
+    PMSensor pm(0,0); DHTSensor dht(0); OLEDDisplay oled(0,0);
+    RGBLEDHandler led(0); WiFiHandler wifi; BlynkHandler blynk; ButtonHandler button(0);
+    SystemController sc(pm, dht, oled, led, wifi, blynk, button);
+
+    EEPROM.put(ADDR_MODE, (byte)MODE_ACTIVE);
+    EEPROM.put(ADDR_MUTED, (byte)1);
+    mock_millis = 300000;
+    sc.setup();
+
+    // Simulate an OTA-owned UI already on screen/LED while device is muted.
+    oled.lastMessage1 = "Updating...";
+    led.lastColor = 0x0000FF;
+    sc.getOTA().setActiveForTest(true);
+
+    oled.updateCount = 0;
+    oled.clearCount = 0;
+    led.updateCount = 0;
+    led.turnOffCount = 0;
+
+    sc.update();
+
+    // OTA owns outputs: controller must not clear/turn off or draw normal UI.
+    assert(oled.clearCount == 0);
+    assert(led.turnOffCount == 0);
+    assert(oled.updateCount == 0);
+    assert(led.updateCount == 0);
+    assert(oled.lastMessage1 == "Updating...");
+    assert(led.lastColor == 0x0000FF);
+}
+
 void test_stealth_mode_blocks_button_mode_cycling() {
     std::cout << "Running test_stealth_mode_blocks_button_mode_cycling..." << std::endl;
     PMSensor pm(0,0); DHTSensor dht(0); OLEDDisplay oled(0,0);
@@ -198,6 +230,7 @@ int main() {
     test_stealth_mode_blocks_button_mode_cycling();
     test_passive_mode_cycle();
     test_blynk_transmission_active();
+    test_ota_active_overrides_stealth_outputs();
     std::cout << "All SystemController tests passed!" << std::endl;
     return 0;
 }

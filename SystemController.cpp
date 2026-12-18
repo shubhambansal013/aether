@@ -62,6 +62,11 @@ void SystemController::updateSensors() {
 }
 
 void SystemController::updateOutputs() {
+    if (_ota.isActive()) {
+        // OTA owns the display/LED (including in stealth mode).
+        return;
+    }
+
     if (!_isMuted) {
         updateUI();
         _led.updateLED(_data.pm2_5);

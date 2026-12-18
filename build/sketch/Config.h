@@ -42,6 +42,6 @@ static const unsigned long OTA_CHECK_INTERVAL = 600000; // 10 mins
 static const char* OTA_MANIFEST_URL = "https://shubhambansal013.github.io/aether/version.json";
 
 // --- Meta ---
-static const char* FIRMWARE_VERSION = "055b835"; // overwritten by CI via sed before compile — do not change manually
+static const char* FIRMWARE_VERSION = "85b4c4c"; // overwritten by CI via sed before compile — do not change manually
 
 #endif

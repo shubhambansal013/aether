@@ -50,6 +50,10 @@ public:
      */
     bool isMuted() const { return _isMuted; }
 
+#ifdef UNIT_TEST
+    OTAHandler& getOTA() { return _ota; }
+#endif
+
 private:
     /**
      * @brief Processes user inputs (buttons).
