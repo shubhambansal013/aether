@@ -20,6 +20,7 @@ This project is designed for an ESP8266 NodeMCU board.
 ### DHT22 Temperature & Humidity Sensor
 
 *   **Data Pin:** D4 (GPIO2)
+*   **Sampling:** In Passive Mode the DHT22 is read once at the start of each PM wake window and not at all while the PM sensor sleeps; in Active Mode it is read at most once every 2 seconds. The data pin is shared with the onboard LED, so this keeps that LED's blinking to a minimum. The last readings stay on the display and in Blynk payloads.
 
 ### OLED I2C Display (SSD1306 128x64)
 

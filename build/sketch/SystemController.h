@@ -66,6 +66,11 @@ private:
     void updateSensors();
 
     /**
+     * @brief Samples the DHT sensor only when due and when the PM sensor is awake.
+     */
+    void updateDHTSensor();
+
+    /**
      * @brief Manages output components (OLED, LED, Blynk).
      */
     void updateOutputs();
@@ -119,8 +124,10 @@ private:
 
     unsigned long _lastBlynk = 0;
     unsigned long _stateTimer = 0;
+    unsigned long _lastDhtRead = 0;
     unsigned long _blynkFlashTimer = 0;
     bool _sensorAwake = true;
+    bool _dhtSampledThisWakeWindow = false;
     bool _isDataFresh = false;
     bool _isMuted = false;
 };

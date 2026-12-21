@@ -129,6 +129,90 @@ void test_passive_mode_cycle() {
     assert(pm.wakeupCount == 2);
 }
 
+void test_dht_sampling_throttled_in_active_mode() {
+    std::cout << "Running test_dht_sampling_throttled_in_active_mode..." << std::endl;
+    PMSensor pm(0,0); DHTSensor dht(0); OLEDDisplay oled(0,0);
+    RGBLEDHandler led(0); WiFiHandler wifi; BlynkHandler blynk; ButtonHandler button(0);
+    SystemController sc(pm, dht, oled, led, wifi, blynk, button);
+
+    EEPROM.put(ADDR_MODE, (byte)MODE_ACTIVE);
+    EEPROM.put(ADDR_MUTED, (byte)0);
+    mock_millis = 400000;
+    sc.setup();
+    dht.readCount = 0;
+
+    sc.update();
+    assert(dht.readCount == 1);
+    assert(sc.getData().temp == 25.0);
+    assert(sc.getData().hum == 50.0);
+
+    // Loop-rate updates must not pulse the DHT/onboard LED pin again.
+    for (int i = 0; i < 50; ++i) {
+        mock_millis += 20;
+        sc.update();
+    }
+    assert(dht.readCount == 1);
+
+    mock_millis += DHT_READ_INTERVAL;
+    sc.update();
+    assert(dht.readCount == 2);
+}
+
+void test_dht_sampling_paused_during_passive_sleep() {
+    std::cout << "Running test_dht_sampling_paused_during_passive_sleep..." << std::endl;
+    PMSensor pm(0,0); DHTSensor dht(0); OLEDDisplay oled(0,0);
+    RGBLEDHandler led(0); WiFiHandler wifi; BlynkHandler blynk; ButtonHandler button(0);
+    SystemController sc(pm, dht, oled, led, wifi, blynk, button);
+
+    EEPROM.put(ADDR_MODE, (byte)MODE_PASSIVE);
+    EEPROM.put(ADDR_MUTED, (byte)0);
+    mock_millis = 500000;
+    sc.setup();
+    dht.readCount = 0;
+
+    sc.update();
+    assert(dht.readCount == 1);
+    assert(pm.sleepCount == 0);
+
+    // One conversion only for the whole 32 s PM wake window.
+    for (int i = 0; i < 1500; ++i) {
+        mock_millis += 20;
+        sc.update();
+    }
+    assert(dht.readCount == 1);
+
+    // End of the PM wake window: the PM sensor sleeps and DHT stays quiet.
+    mock_millis += 2000;
+    sc.update();
+    assert(pm.sleepCount == 1);
+    for (int i = 0; i < 100; ++i) {
+        mock_millis += 20;
+        sc.update();
+    }
+    assert(dht.readCount == 1);
+    assert(sc.getData().temp == 25.0);
+    assert(sc.getData().hum == 50.0);
+
+    // Each PM wake window allows exactly one new conversion.
+    mock_millis += PM_SLEEP_DURATION;
+    sc.update();
+    assert(pm.wakeupCount == 2);
+    assert(dht.readCount == 2);
+    mock_millis += 2000;
+    sc.update();
+    assert(dht.readCount == 2);
+
+    // A mode change starts a fresh window; ACTIVE keeps its 2 s throttle.
+    sc.cycleSystemMode();
+    assert(sc.getData().currentMode == MODE_ACTIVE);
+    sc.update();
+    assert(dht.readCount == 3);
+    sc.cycleSystemMode();
+    assert(sc.getData().currentMode == MODE_PASSIVE);
+    sc.update();
+    assert(dht.readCount == 4);
+}
+
 void test_blynk_transmission_active() {
     std::cout << "Running test_blynk_transmission_active..." << std::endl;
     PMSensor pm(0,0); DHTSensor dht(0); OLEDDisplay oled(0,0);
@@ -229,6 +313,8 @@ int main() {
     test_stealth_mode_suppression();
     test_stealth_mode_blocks_button_mode_cycling();
     test_passive_mode_cycle();
+    test_dht_sampling_throttled_in_active_mode();
+    test_dht_sampling_paused_during_passive_sleep();
     test_blynk_transmission_active();
     test_ota_active_overrides_stealth_outputs();
     std::cout << "All SystemController tests passed!" << std::endl;

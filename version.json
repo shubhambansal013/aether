@@ -1,1 +1,1 @@
-{"version": "85b4c4c", "url": "https://shubhambansal013.github.io/aether/firmware.bin", "built_at": "2026-12-18 17:19 UTC", "notes": "feat: show OTA update details on display "}
+{"version": "a7d5404", "url": "https://shubhambansal013.github.io/aether/firmware.bin", "built_at": "2026-12-21 14:34 UTC", "notes": "fix: minimize onboard LED blinking from DHT22 reads in passive mode "}

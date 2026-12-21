@@ -25,6 +25,7 @@ static const unsigned long INITIAL_WARMUP_DURATION = 300000;
 static const unsigned long PM_WAKE_DURATION        = 32000;  
 static const unsigned long PM_SLEEP_DURATION       = 60000; 
 static const unsigned long STABILITY_THRESHOLD      = 30000;  
+static const unsigned long DHT_READ_INTERVAL        = 2000;   // Minimum DHT22 spacing in ACTIVE mode; PASSIVE samples once per wake window
 static const unsigned long BLYNK_SEND_INTERVAL      = 60000;  
 static const unsigned long BLYNK_ICON_KEEP_ALIVE    = 3000;   
 
@@ -41,6 +42,6 @@ static const unsigned long OTA_CHECK_INTERVAL = 600000; // 10 mins
 static const char* OTA_MANIFEST_URL = "https://shubhambansal013.github.io/aether/version.json";
 
 // --- Meta ---
-static const char* FIRMWARE_VERSION = "85b4c4c"; // overwritten by CI via sed before compile — do not change manually
+static const char* FIRMWARE_VERSION = "a7d5404"; // overwritten by CI via sed before compile — do not change manually
 
 #endif

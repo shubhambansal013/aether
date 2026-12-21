@@ -3,5 +3,10 @@
 
 DHTSensor::DHTSensor(int p) {}
 void DHTSensor::setup() {}
-float DHTSensor::getTemperature() { return mock_temp; }
-float DHTSensor::getHumidity() { return mock_hum; }
+void DHTSensor::read() {
+    readCount++;
+    _temperature = mock_temp;
+    _humidity = mock_hum;
+}
+float DHTSensor::getTemperature() const { return _temperature; }
+float DHTSensor::getHumidity() const { return _humidity; }
