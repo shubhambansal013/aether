@@ -29,6 +29,9 @@ void SystemController::setup() {
     _pmSensor.wakeup();
 
     _stateTimer = millis();
+    // Allow the first DHT sample on the first update() call.
+    _lastDhtRead = millis() - DHT_READ_INTERVAL;
+    _dhtSampledThisWakeWindow = false;
 }
 
 void SystemController::update() {
@@ -57,8 +60,31 @@ void SystemController::processInputs() {
 
 void SystemController::updateSensors() {
     handlePMSensor();
+    updateDHTSensor();
+}
+
+void SystemController::updateDHTSensor() {
+    // The DHT22 data line shares the board's onboard LED pin (GPIO2), so every
+    // conversion pulses that LED. In PASSIVE mode take exactly one sample at
+    // the start of each PM wake window and none during sleep. ACTIVE mode
+    // samples at most once per DHT_READ_INTERVAL. The last readings remain on
+    // the display and in the next Blynk payload.
+    const unsigned long now = millis();
+    if (_data.currentMode == MODE_PASSIVE) {
+        if (!_sensorAwake || _dhtSampledThisWakeWindow) {
+            return;
+        }
+    } else if (now - _lastDhtRead < DHT_READ_INTERVAL) {
+        return;
+    }
+
+    _dhtSensor.read();
     _data.temp = _dhtSensor.getTemperature();
     _data.hum = _dhtSensor.getHumidity();
+    _lastDhtRead = now;
+    if (_data.currentMode == MODE_PASSIVE) {
+        _dhtSampledThisWakeWindow = true;
+    }
 }
 
 void SystemController::updateOutputs() {
@@ -104,6 +130,7 @@ void SystemController::cycleSystemMode() {
     _pmSensor.wakeup();
     _stateTimer = millis();
     _isDataFresh = false;
+    _dhtSampledThisWakeWindow = false;
     Serial.print(F(">> MODE CHANGED & SAVED: "));
     Serial.println(_data.currentMode == MODE_ACTIVE ? "ACTIVE" : "PASSIVE");
 }
@@ -141,6 +168,7 @@ void SystemController::handlePassiveMode(unsigned long now, unsigned long elapse
             _sensorAwake = true;
             _stateTimer = now;
             _isDataFresh = false;
+            _dhtSampledThisWakeWindow = false;
         }
     }
 }

@@ -6,12 +6,21 @@ void DHTSensor::setup() {
     _dht.begin();
 }
 
-float DHTSensor::getTemperature() {
-    float t = _dht.readTemperature();
-    return isnan(t) ? INVALID_VALUE : t;
+void DHTSensor::read() {
+    // The DHT library caches a conversion for its 2 s minimum interval, so the
+    // second getter reuses the first reading instead of pulsing the data pin
+    // again. Call this no more often than DHT_READ_INTERVAL.
+    float temperature = _dht.readTemperature();
+    float humidity = _dht.readHumidity();
+
+    _temperature = isnan(temperature) ? INVALID_VALUE : temperature;
+    _humidity = isnan(humidity) ? INVALID_VALUE : humidity;
 }
 
-float DHTSensor::getHumidity() {
-    float h = _dht.readHumidity();
-    return isnan(h) ? INVALID_VALUE : h;
+float DHTSensor::getTemperature() const {
+    return _temperature;
+}
+
+float DHTSensor::getHumidity() const {
+    return _humidity;
 }

@@ -25,6 +25,7 @@ static const unsigned long INITIAL_WARMUP_DURATION = 300000;
 static const unsigned long PM_WAKE_DURATION        = 32000;  
 static const unsigned long PM_SLEEP_DURATION       = 60000; 
 static const unsigned long STABILITY_THRESHOLD      = 30000;  
+static const unsigned long DHT_READ_INTERVAL        = 2000;   // Minimum DHT22 spacing in ACTIVE mode; PASSIVE samples once per wake window
 static const unsigned long BLYNK_SEND_INTERVAL      = 60000;  
 static const unsigned long BLYNK_ICON_KEEP_ALIVE    = 3000;   
 
